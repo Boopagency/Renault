@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universo Renault em Ação · Design System</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); line-height: 1.55; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s-4); }
+  h1, h2, h3 { line-height: 1.15; margin: 0; }
+  h2 { font-size: var(--fs-xl); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-lg); font-weight: 700; }
+  p { margin: 0; }
+  .eyebrow { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  section { padding: var(--s-8) 0 0; }
+  section > .wrap > header { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); max-width: 720px; }
+  section > .wrap > header p { color: var(--ink-2); }
+  .grid { display: grid; gap: var(--s-4); }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-5); box-shadow: var(--shadow-1); }
+
+  /* Hero */
+  .hero { background: var(--rg-noite) url(assets/fundo-poligonal.jpg) center/cover; color: var(--on-brand); padding: var(--s-6) 0 var(--s-8); }
+  .hero nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s-8); }
+  .hero nav img { height: 40px; width: auto; }
+  .hero h1 { font-size: clamp(2rem, 6vw, var(--fs-3xl)); font-weight: 800; font-style: italic; text-transform: uppercase; max-width: 14ch; }
+  .hero p { margin-top: var(--s-4); max-width: 56ch; font-size: var(--fs-lg); opacity: .88; }
+  .hero .eyebrow { color: var(--rg-turquesa); }
+
+  /* Brief */
+  .why { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-1); }
+  .why th, .why td { text-align: left; padding: var(--s-4); border-bottom: 1px solid var(--line); vertical-align: top; font-size: var(--fs-sm); }
+  .why th { background: var(--brand-dark); color: var(--on-brand); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; }
+  .why td:first-child { font-weight: 700; width: 24%; }
+  .why tr:last-child td { border-bottom: 0; }
+  .table-scroll { overflow-x: auto; border-radius: var(--r-lg); }
+  .flag { border-left: 4px solid var(--rg-azul); }
+  .flag h3 { font-size: var(--fs-md); margin-bottom: var(--s-2); }
+  .flag p { font-size: var(--fs-sm); color: var(--ink-2); }
+
+  /* Swatches */
+  .sw { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+  .sw i { display: block; height: 72px; }
+  .sw div { padding: var(--s-2) var(--s-3); font-size: var(--fs-xs); }
+  .sw b { display: block; font-size: var(--fs-sm); }
+  .swatches { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+
+  /* Type */
+  .type-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--s-4); align-items: baseline; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .type-row small { color: var(--ink-3); font-size: var(--fs-xs); }
+  @media (max-width: 560px) { .type-row { grid-template-columns: 1fr; gap: var(--s-1); } }
+
+  /* Buttons & chips */
+  .btn { font: inherit; font-weight: 700; font-size: var(--fs-sm); border: 0; border-radius: var(--r-pill); padding: var(--s-3) var(--s-5); cursor: pointer; }
+  .btn-primary { background: var(--brand); color: var(--on-brand); }
+  .btn-primary:hover { background: var(--brand-strong); }
+  .btn-ghost { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
+  .btn:focus-visible { outline: 3px solid var(--rg-azul); outline-offset: 2px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 700; color: var(--rg-noite); }
+  .chip svg { width: 16px; height: 16px; }
+  .chip.futuro { background: color-mix(in srgb, var(--mov-futuro) 28%, white); }
+  .chip.planta { background: color-mix(in srgb, var(--mov-planta) 35%, white); }
+  .chip.vozes  { background: color-mix(in srgb, var(--mov-vozes) 30%, white); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+
+  /* Post */
+  .post { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-1); }
+  .post-head { display: flex; gap: var(--s-3); align-items: center; padding: var(--s-4); }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--grad-brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: var(--fs-sm); flex: none; }
+  .post-head small { display: block; color: var(--ink-3); font-size: var(--fs-xs); }
+  .post-media { aspect-ratio: 16/9; background: linear-gradient(160deg, #2f6b4f, #66D8D0); display: grid; place-items: end start; padding: var(--s-4); color: #fff; font-weight: 700; font-size: var(--fs-sm); }
+  .post-body { padding: var(--s-4); display: grid; gap: var(--s-3); font-size: var(--fs-sm); }
+  .post-body .chip { justify-self: start; }
+  .earned { display: flex; gap: var(--s-3); align-items: center; background: var(--surface-2); border-radius: var(--r-md); padding: var(--s-3); }
+  .earned .mini { width: 40px; flex: none; }
+  .earned b { color: var(--brand); }
+  .post-actions { display: flex; gap: var(--s-5); padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--ink-2); font-weight: 700; }
+
+  /* Figurinha */
+  .album { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .fig { position: relative; aspect-ratio: 3/4; border-radius: var(--r-md); padding: 6px; background: var(--rg-cinza); box-shadow: var(--shadow-2); }
+  .fig.rara { background: linear-gradient(135deg, #cfd6e6, #fff, #aab4c8); }
+  .fig.lendaria { background: var(--grad-holo); }
+  .fig .face { height: 100%; border-radius: 8px; color: #fff; display: grid; grid-template-rows: auto minmax(0,1fr) auto; padding: var(--s-3); overflow: hidden; position: relative; }
+  .fig .face::after { content: ""; position: absolute; inset: 0; background: url(assets/fundo-poligonal.jpg) center/cover; mix-blend-mode: soft-light; opacity: .55; pointer-events: none; }
+  .fig.futuro .face { background: linear-gradient(160deg, var(--rg-indigo), var(--mov-futuro)); }
+  .fig.planta .face { background: linear-gradient(160deg, var(--rg-noite), #1d7f78 60%, var(--mov-planta)); }
+  .fig.vozes  .face { background: linear-gradient(160deg, var(--rg-noite), var(--rg-roxo) 50%, var(--mov-vozes)); }
+  .fig.especial .face { background: linear-gradient(160deg, var(--rg-noite), var(--rg-indigo)); }
+  .fig .top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; letter-spacing: .08em; position: relative; z-index: 1; }
+  .fig .ico { display: grid; place-items: center; position: relative; z-index: 1; }
+  .fig .ico { min-height: 0; }
+  .fig .ico svg { width: 42%; height: 100%; max-height: 64px; }
+  .fig .name { font-weight: 800; font-style: italic; font-size: var(--fs-sm); line-height: 1.15; text-transform: uppercase; position: relative; z-index: 1; }
+  .fig .pts { font-size: 9.5px; line-height: 1.25; font-weight: 700; opacity: .85; font-style: normal; text-transform: none; display: block; margin-top: 2px; }
+  .fig.locked .face { background: var(--surface-2); color: var(--ink-3); }
+  .fig.locked .face::after { display: none; }
+  .fig.locked .ico svg { opacity: .25; }
+  .rar-label { font-size: var(--fs-xs); color: var(--ink-3); text-align: center; margin-top: var(--s-2); }
+
+  /* Ranking */
+  .rank { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--r-lg); border: 1px solid var(--line); overflow: hidden; }
+  .rank li { display: grid; grid-template-columns: 36px 1fr auto; gap: var(--s-3); align-items: center; padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+  .rank li:last-child { border-bottom: 0; }
+  .rank .pos { font-weight: 800; font-style: italic; font-size: var(--fs-lg); color: var(--ink-3); }
+  .rank li:nth-child(-n+3) .pos { color: var(--brand); }
+  .rank small { display: block; color: var(--ink-3); font-size: var(--fs-xs); }
+  .rank .score { font-weight: 800; text-align: right; }
+  .rank .score small { font-weight: 500; }
+  .rank .me { background: color-mix(in srgb, var(--rg-azul) 12%, white); }
+  .bar { height: 6px; border-radius: 3px; background: var(--surface-2); margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--grad-brand); }
+  .tabs { display: flex; gap: var(--s-2); margin-bottom: var(--s-3); flex-wrap: wrap; }
+  .tab { font-size: var(--fs-xs); font-weight: 700; padding: 6px 14px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink-2); }
+  .tab.on { background: var(--brand-dark); color: #fff; }
+
+  /* Trilha */
+  .trail { list-style: none; margin: 0; padding: var(--s-5); display: grid; gap: 0; }
+  .trail li { display: grid; grid-template-columns: 40px 1fr; gap: var(--s-3); position: relative; padding-bottom: var(--s-5); }
+  .trail li::before { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
+  .trail li:last-child::before { display: none; }
+  .trail .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--surface-2); color: var(--ink-3); border: 2px solid var(--line); }
+  .trail .done .dot { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .trail .now .dot { background: #fff; color: var(--brand); border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 20%, transparent); }
+  .trail h3 { font-size: var(--fs-md); }
+  .trail p { font-size: var(--fs-sm); color: var(--ink-2); }
+
+  .screens { counter-reset: s; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .screens .card { counter-increment: s; }
+  .screens .card h3::before { content: counter(s, decimal-leading-zero) "  "; color: var(--brand); }
+  .screens p { font-size: var(--fs-sm); color: var(--ink-2); margin-top: var(--s-2); }
+
+  footer { margin-top: var(--s-8); background: var(--brand-dark); color: #fff; padding: var(--s-6) 0; font-size: var(--fs-sm); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); flex-wrap: wrap; }
+  footer img { height: 28px; width: auto; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-futuro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></symbol>
+  <symbol id="i-planta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 14c0-3-2-6-7-6 0 4 2 7 7 6z"/></symbol>
+  <symbol id="i-vozes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-araucaria" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M3 9c3-3 6-3 9-1 3-2 6-2 9 1"/><path d="M5 5c2-2 5-2 7 0 2-2 5-2 7 0"/><path d="M8 13c1.5-1 2.8-1 4 0 1.2-1 2.5-1 4 0"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-trofeu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/><path d="M12 14v4M8 21h8"/></symbol>
+</svg>
+
+<div class="hero">
+  <div class="wrap">
+    <nav><img src="assets/logo-rgdb-branco.png" alt="Renault Geely do Brasil"><span class="eyebrow">Transformation Day · UTFPR</span></nav>
+    <span class="eyebrow">Brief + Design System</span>
+    <h1>Universo Renault em Ação</h1>
+    <p>Portal da comunidade onde as concessionárias registram suas ações ESG, ganham figurinhas, avançam na trilha do conhecimento e disputam o ranking anual.</p>
+  </div>
+</div>
+
+<!-- 1. BRIEF -->
+<section id="brief">
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">01 · O que vamos construir</span>
+      <h2>Um protótipo para mostrar a campanha funcionando</h2>
+      <p>O trabalho escrito propõe três movimentos ligados ao ESG e diz que o <b>Universo Renault</b> conecta todos eles. O portal é esse Universo Renault em versão digital e participativa: em vez de só ler o informativo, a rede publica, comenta e é reconhecida. Ele não precisa funcionar de verdade. Basta parecer real na apresentação.</p>
+    </header>
+
+    <div class="grid g3">
+      <div class="card"><span class="chip futuro"><svg><use href="#i-futuro"/></svg>Social · Paraná</span><h3 style="margin-top:12px">Meu Futuro em Movimento</h3><p style="margin-top:8px;color:var(--ink-2);font-size:var(--fs-sm)">Dia de Portas Abertas: estudantes visitam a concessionária e conhecem as profissões.</p></div>
+      <div class="card"><span class="chip planta"><svg><use href="#i-planta"/></svg>Ambiental · Paraná</span><h3 style="margin-top:12px">Renault Planta o Futuro</h3><p style="margin-top:8px;color:var(--ink-2);font-size:var(--fs-sm)">Educação ambiental e plantio de espécies nativas com colaboradores e comunidade.</p></div>
+      <div class="card"><span class="chip vozes"><svg><use href="#i-vozes"/></svg>Governança · Brasil</span><h3 style="margin-top:12px">Vozes da Rede</h3><p style="margin-top:8px;color:var(--ink-2);font-size:var(--fs-sm)">Colaboradores compartilham ideias, relatos e boas práticas com toda a rede.</p></div>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Por que cada peça existe</h3>
+    <div class="table-scroll">
+    <table class="why">
+      <thead><tr><th>Peça do portal</th><th>Por que precisa estar lá</th><th>Origem</th></tr></thead>
+      <tbody>
+        <tr><td>Feed da comunidade</td><td>É onde as concessionárias postam as ações e veem o que as outras fizeram. Isso concretiza a frase do trabalho: “as ações do Paraná poderiam ser divulgadas para toda a rede”.</td><td>Trabalho §4 · áudio</td></tr>
+        <tr><td>Interação (curtir e comentar)</td><td>Escuta e troca entre pares. É a dimensão de governança e o centro da disciplina de Comunicação e Trabalho.</td><td>Trabalho §5 · pedido</td></tr>
+        <tr><td>Nova postagem por movimento</td><td>Toda postagem fica ligada a um dos três movimentos. Assim a campanha guarda-chuva aparece em cada post e a pontuação sai automática.</td><td>Trabalho §2</td></tr>
+        <tr><td>Figurinhas (álbum)</td><td>Reconhecimento visível. Cada conquista vira um colecionável, e o álbum incompleto dá vontade de continuar participando o ano todo.</td><td>Áudio</td></tr>
+        <tr><td>Trilha do conhecimento</td><td>Organiza a campanha anual em etapas (aprender, agir, compartilhar). A educação vem antes da ação, como na citação de Paulo Freire que fecha o trabalho.</td><td>Pedido · Paulo Freire</td></tr>
+        <tr><td>Ranking</td><td>Deixa a disputa clara e justifica o prêmio final. Também mostra à Renault quem está engajado.</td><td>Pedido</td></tr>
+        <tr><td>Perfil da concessionária</td><td>Mostra pontos, figurinhas e histórico. É a tela da “concessionária teste do Paraná” na demo.</td><td>Áudio</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Como se ganha ponto (proposta)</h3>
+    <div class="table-scroll">
+    <table class="why">
+      <thead><tr><th>Ação</th><th>Pontos</th><th>Figurinha que pode liberar</th></tr></thead>
+      <tbody>
+        <tr><td>Concluir um módulo da trilha (conteúdo + quiz)</td><td>15</td><td>Trilha Completa, ao fechar todos os módulos</td></tr>
+        <tr><td>Realizar um Dia de Portas Abertas</td><td>50</td><td>Portas Abertas · Primeira Turma</td></tr>
+        <tr><td>Realizar uma ação de plantio</td><td>50 + 1 por muda</td><td>Primeira Muda · 100 Mudas · Guardião da Araucária</td></tr>
+        <tr><td>Publicar um relato ou ideia (Vozes da Rede)</td><td>10</td><td>Primeira Voz · Boa Prática</td></tr>
+        <tr><td>Ideia escolhida pela Renault</td><td>40</td><td>Ideia Adotada</td></tr>
+        <tr><td>Comentar no post de outra concessionária</td><td>2 (máx. 20 por mês)</td><td>Rede Conectada</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 style="margin:48px 0 16px">Pontos para decidir com a dupla</h3>
+    <div class="grid g2">
+      <div class="card flag"><h3>O trabalho diz que não precisa de plataforma nova</h3><p>O §6 diz que o Vozes da Rede “não precisaria criar uma plataforma nova”. O portal vai contra isso. Sugestão: apresentar o portal como a versão digital do informativo Universo Renault, e não como um sistema à parte, e ajustar esse trecho do texto.</p></div>
+      <div class="card flag"><h3>Ranking justo entre estados</h3><p>Dois movimentos acontecem só no Paraná e um no Brasil inteiro, então concessionárias de fora do PR pontuariam menos. Sugestão: um ranking Paraná (com os três movimentos) e um ranking Brasil (só Vozes da Rede).</p></div>
+      <div class="card flag"><h3>Qual é o prêmio?</h3><p>O trabalho não define orçamento. Uma saída sem custo fixo: troféu, destaque na capa do Universo Renault e a equipe vencedora convidada para o próximo Transformation Day.</p></div>
+      <div class="card flag"><h3>Quem posta</h3><p>A pontuação é da concessionária, mas quem posta é o colaborador, com nome e cargo. Isso mantém o espírito do Vozes da Rede e permite pedir autorização de uso de imagem no próprio post.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. FUNDAMENTOS -->
+<section id="cores">
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">02 · Fundamentos</span>
+      <h2>Cores</h2>
+      <p>Cores do manual de marca. As primárias cobrem cerca de 75% da tela e as auxiliares até 25%. Cada movimento usa uma auxiliar, sempre em detalhes (chips, figurinhas), nunca como fundo de página.</p>
+    </header>
+    <p class="eyebrow" style="margin-bottom:12px">Primárias</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#FFFFFF"></i><div><b>Branco</b>#FFFFFF</div></div>
+      <div class="sw"><i style="background:#000000"></i><div><b>Preto</b>#000000</div></div>
+      <div class="sw"><i style="background:#E7E7E7"></i><div><b>Cinza</b>#E7E7E7</div></div>
+      <div class="sw"><i style="background:#4713A4"></i><div><b>Roxo</b>#4713A4 · marca</div></div>
+      <div class="sw"><i style="background:#2307AF"></i><div><b>Índigo</b>#2307AF · hover</div></div>
+      <div class="sw"><i style="background:#8467AD"></i><div><b>Lilás</b>#8467AD · Vozes</div></div>
+    </div>
+    <p class="eyebrow" style="margin:24px 0 12px">Auxiliares</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#160B3D"></i><div><b>Noite</b>#160B3D · texto</div></div>
+      <div class="sw"><i style="background:#66D8D0"></i><div><b>Turquesa</b>#66D8D0 · Planta</div></div>
+      <div class="sw"><i style="background:#4B9AF6"></i><div><b>Azul</b>#4B9AF6 · Futuro</div></div>
+      <div class="sw"><i style="background:#E0D9EC"></i><div><b>Lavanda</b>#E0D9EC · superfície</div></div>
+    </div>
+
+    <h2 style="margin:56px 0 8px">Tipografia</h2>
+    <p style="color:var(--ink-2);margin-bottom:16px;max-width:720px">A fonte da marca é a <b>NouvelR</b>, que é proprietária. Se a dupla tiver o arquivo, ela entra automaticamente. Se não tiver, usamos a <b>Plus Jakarta Sans</b>. Títulos vão em itálico e caixa alta, como nos slides.</p>
+    <div class="card">
+      <div class="type-row"><small>Display 56</small><span style="font-size:var(--fs-3xl);font-weight:800;font-style:italic;text-transform:uppercase;line-height:1">Em Ação</span></div>
+      <div class="type-row"><small>Título 28</small><span style="font-size:var(--fs-xl);font-weight:800;font-style:italic;text-transform:uppercase">Trilha do conhecimento</span></div>
+      <div class="type-row"><small>Subtítulo 20</small><span style="font-size:var(--fs-lg);font-weight:700">Concessionária Pinhão · Curitiba, PR</span></div>
+      <div class="type-row"><small>Corpo 16</small><span>Hoje recebemos 32 estudantes do Colégio Estadual para o Dia de Portas Abertas.</span></div>
+      <div class="type-row" style="border:0"><small>Rótulo 12</small><span class="eyebrow">Ranking Paraná</span></div>
+    </div>
+
+    <h2 style="margin:56px 0 16px">Marca</h2>
+    <div class="grid g3">
+      <div class="card" style="background:var(--grad-brand);border:0"><img src="assets/logo-rgdb-branco.png" alt="RGdB branco" style="height:56px;width:auto"></div>
+      <div class="card"><img src="assets/logo-rgdb-roxo.png" alt="RGdB roxo" style="height:56px;width:auto"></div>
+      <div class="card" style="background:#000;border:0"><img src="assets/logo-rg-branco.png" alt="RG branco" style="height:56px;width:auto"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. COMPONENTES -->
+<section id="componentes">
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">03 · Componentes</span>
+      <h2>Peças do portal</h2>
+      <p>Tudo o que as telas vão usar. Os exemplos já vêm com a concessionária teste do Paraná.</p>
+    </header>
+
+    <h3 style="margin-bottom:16px">Botões e movimentos</h3>
+    <div class="row" style="margin-bottom:48px">
+      <button class="btn btn-primary">Publicar ação</button>
+      <button class="btn btn-ghost">Ver álbum</button>
+      <span class="chip futuro"><svg><use href="#i-futuro"/></svg>Meu Futuro em Movimento</span>
+      <span class="chip planta"><svg><use href="#i-planta"/></svg>Renault Planta o Futuro</span>
+      <span class="chip vozes"><svg><use href="#i-vozes"/></svg>Vozes da Rede</span>
+    </div>
+
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <h3 style="margin-bottom:16px">Post no feed</h3>
+        <article class="post">
+          <div class="post-head"><div class="avatar">PI</div><div><b>Concessionária Pinhão</b><small>Ana Ribeiro · Pós-venda · Curitiba, PR · há 2 h</small></div></div>
+          <div class="post-media">Parque Barigui · 40 mudas de araucária</div>
+          <div class="post-body">
+            <span class="chip planta"><svg><use href="#i-planta"/></svg>Renault Planta o Futuro</span>
+            <p>Hoje plantamos 40 mudas nativas com a turma do 8º ano da Escola Municipal Vila Verde. A orientação ficou com a equipe ambiental do parque e cada aluno adotou uma muda.</p>
+            <div class="earned"><div class="mini"><div class="fig lendaria" style="padding:3px;border-radius:6px"><div class="face" style="background:linear-gradient(160deg,#160B3D,#1d7f78);padding:4px;border-radius:4px;display:grid;place-items:center"><svg style="width:100%;color:#fff"><use href="#i-araucaria"/></svg></div></div></div><p><b>+90 pts</b> · Figurinha liberada: <b>Guardião da Araucária</b></p></div>
+          </div>
+          <div class="post-actions"><span>♥ 48</span><span>💬 12 comentários</span><span>↗ Compartilhar</span></div>
+        </article>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:16px">Ranking</h3>
+        <div class="tabs"><span class="tab on">Paraná</span><span class="tab">Brasil · Vozes da Rede</span><span class="tab">Por movimento</span></div>
+        <ol class="rank">
+          <li><span class="pos">1</span><div><b>Auto Maringá</b><small>Maringá, PR · 14 figurinhas</small><div class="bar"><i style="width:100%"></i></div></div><span class="score">1.240<small> pts</small></span></li>
+          <li><span class="pos">2</span><div><b>Londrina Veículos</b><small>Londrina, PR · 12 figurinhas</small><div class="bar"><i style="width:88%"></i></div></div><span class="score">1.095<small> pts</small></span></li>
+          <li class="me"><span class="pos">3</span><div><b>Concessionária Pinhão (você)</b><small>Curitiba, PR · 11 figurinhas</small><div class="bar"><i style="width:82%"></i></div></div><span class="score">1.020<small> pts</small></span></li>
+          <li><span class="pos">4</span><div><b>Campos Gerais Motors</b><small>Ponta Grossa, PR · 9 figurinhas</small><div class="bar"><i style="width:66%"></i></div></div><span class="score">815<small> pts</small></span></li>
+          <li><span class="pos">5</span><div><b>Oeste Renault</b><small>Cascavel, PR · 7 figurinhas</small><div class="bar"><i style="width:52%"></i></div></div><span class="score">640<small> pts</small></span></li>
+        </ol>
+        <p style="font-size:var(--fs-xs);color:var(--ink-3);margin-top:8px">Concessionárias fictícias, criadas para a demonstração.</p>
+      </div>
+    </div>
+
+    <h3 style="margin:56px 0 8px">Figurinhas</h3>
+    <p style="color:var(--ink-2);font-size:var(--fs-sm);margin-bottom:24px;max-width:720px">A cor da figurinha indica o movimento e a moldura indica a raridade: <b>comum</b> (cinza), <b>rara</b> (prata) e <b>lendária</b> (holográfica, com o gradiente do manual). As que ainda não foram conquistadas aparecem apagadas.</p>
+    <div class="album">
+      <div><div class="fig futuro"><div class="face"><div class="top"><span>01/14</span><span>SOCIAL</span></div><div class="ico"><svg><use href="#i-futuro"/></svg></div><div class="name">Portas Abertas<span class="pts">Realizou o 1º Dia de Portas Abertas</span></div></div></div><div class="rar-label">Comum</div></div>
+      <div><div class="fig rara futuro"><div class="face"><div class="top"><span>02/14</span><span>SOCIAL</span></div><div class="ico"><svg><use href="#i-estrela"/></svg></div><div class="name">Primeira Turma<span class="pts">Recebeu 30 ou mais estudantes</span></div></div></div><div class="rar-label">Rara</div></div>
+      <div><div class="fig planta"><div class="face"><div class="top"><span>05/14</span><span>AMBIENTAL</span></div><div class="ico"><svg><use href="#i-planta"/></svg></div><div class="name">Primeira Muda<span class="pts">Fez a 1ª ação de plantio</span></div></div></div><div class="rar-label">Comum</div></div>
+      <div><div class="fig lendaria planta"><div class="face"><div class="top"><span>07/14</span><span>AMBIENTAL</span></div><div class="ico"><svg><use href="#i-araucaria"/></svg></div><div class="name">Guardião da Araucária<span class="pts">Plantou araucárias nativas do PR</span></div></div></div><div class="rar-label">Lendária</div></div>
+      <div><div class="fig vozes"><div class="face"><div class="top"><span>09/14</span><span>GOVERNANÇA</span></div><div class="ico"><svg><use href="#i-vozes"/></svg></div><div class="name">Primeira Voz<span class="pts">Publicou o 1º relato</span></div></div></div><div class="rar-label">Comum</div></div>
+      <div><div class="fig rara vozes"><div class="face"><div class="top"><span>11/14</span><span>GOVERNANÇA</span></div><div class="ico"><svg><use href="#i-estrela"/></svg></div><div class="name">Ideia Adotada<span class="pts">A Renault escolheu sua ideia</span></div></div></div><div class="rar-label">Rara</div></div>
+      <div><div class="fig lendaria especial"><div class="face"><div class="top"><span>14/14</span><span>ESPECIAL</span></div><div class="ico"><svg><use href="#i-trofeu"/></svg></div><div class="name">Orgulho Paranaense<span class="pts">Completou os 3 movimentos no PR</span></div></div></div><div class="rar-label">Lendária</div></div>
+      <div><div class="fig locked"><div class="face"><div class="top"><span>13/14</span><span>ESPECIAL</span></div><div class="ico"><svg><use href="#i-estrela"/></svg></div><div class="name">???<span class="pts">Conclua toda a trilha</span></div></div></div><div class="rar-label">Bloqueada</div></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:56px;align-items:start">
+      <div>
+        <h3 style="margin-bottom:16px">Trilha do conhecimento</h3>
+        <ol class="trail card">
+          <li class="done"><span class="dot">✓</span><div><h3>Entenda o ESG</h3><p>O que são os pilares social, ambiental e de governança · +15 pts</p></div></li>
+          <li class="done"><span class="dot">✓</span><div><h3>Como receber estudantes</h3><p>Roteiro do Dia de Portas Abertas · +15 pts</p></div></li>
+          <li class="now"><span class="dot">3</span><div><h3>Espécies nativas do Paraná</h3><p>Araucária, ipê-amarelo, erva-mate e cuidados com as mudas · +15 pts</p></div></li>
+          <li><span class="dot">4</span><div><h3>Contando boas histórias</h3><p>Como escrever um relato para o Vozes da Rede · +15 pts</p></div></li>
+          <li><span class="dot">5</span><div><h3>Imagem e autorização</h3><p>Uso responsável de fotos de pessoas · libera “Trilha Completa”</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="margin-bottom:16px">Telas do protótipo</h3>
+        <div class="screens" style="grid-template-columns:1fr">
+          <div class="card"><h3>Início / feed</h3><p>Posts da rede, filtro por movimento, card “sua posição no ranking”.</p></div>
+          <div class="card"><h3>Nova ação</h3><p>Escolhe o movimento e o tipo de ação, mostra os pontos previstos e, ao publicar, a figurinha ganha.</p></div>
+          <div class="card"><h3>Álbum</h3><p>Figurinhas conquistadas e bloqueadas, com o progresso por movimento.</p></div>
+          <div class="card"><h3>Trilha</h3><p>Módulos de conteúdo com quiz curto.</p></div>
+          <div class="card"><h3>Ranking</h3><p>Paraná, Brasil e por movimento, com o prêmio anual em destaque.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><img src="assets/logo-rgdb-branco.png" alt="RGdB"><span>Proposta acadêmica · Comunicação e Trabalho · UTFPR 2026</span></div>
+</footer>
+</body>
+</html>

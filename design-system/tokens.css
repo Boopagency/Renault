@@ -1,0 +1,54 @@
+/* Universo Renault em Ação — tokens
+   Fonte: Manual de Marca Renault Geely do Brasil (abr/2026).
+   Regra do manual: primárias ocupam ~75% da tela, auxiliares até 25%. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,700;1,800&display=swap');
+
+:root {
+  /* Primárias (75%) */
+  --rg-branco: #FFFFFF;
+  --rg-preto: #000000;
+  --rg-cinza: #E7E7E7;
+  --rg-roxo: #4713A4;
+  --rg-indigo: #2307AF;
+  --rg-lilas: #8467AD;
+
+  /* Auxiliares (até 25%) */
+  --rg-noite: #160B3D;
+  --rg-turquesa: #66D8D0;
+  --rg-azul: #4B9AF6;
+  --rg-lavanda: #E0D9EC;
+
+  /* Papéis */
+  --bg: #F6F4FA;
+  --surface: var(--rg-branco);
+  --surface-2: #EFEBF6;
+  --ink: var(--rg-noite);
+  --ink-2: #4A4366;
+  --ink-3: #7A7494;
+  --line: #DDD6EA;
+  --brand: var(--rg-roxo);
+  --brand-strong: var(--rg-indigo);
+  --brand-dark: var(--rg-noite);
+  --on-brand: var(--rg-branco);
+
+  /* Movimentos (um por pilar ESG) */
+  --mov-futuro: var(--rg-azul);       /* Social — Meu Futuro em Movimento */
+  --mov-planta: var(--rg-turquesa);   /* Ambiental — Renault Planta o Futuro */
+  --mov-vozes: var(--rg-lilas);       /* Governança — Vozes da Rede */
+
+  /* Gradiente da marca (fundos poligonais do manual) */
+  --grad-brand: linear-gradient(135deg, var(--rg-indigo) 0%, var(--rg-roxo) 55%, var(--rg-noite) 100%);
+  --grad-holo: linear-gradient(125deg, #2307AF 0%, #8467AD 35%, #E57BC8 60%, #F59A4A 85%, #66D8D0 100%);
+
+  /* Tipografia — NouvelR é a fonte da marca (proprietária);
+     Plus Jakarta Sans é o substituto livre mais próximo. */
+  --font: 'NouvelR', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --fs-xs: .75rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem; --fs-2xl: 2.5rem; --fs-3xl: 3.5rem;
+
+  /* Espaço, raio, sombra */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px;
+  --r-sm: 6px; --r-md: 12px; --r-lg: 20px; --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(22,11,61,.06), 0 2px 8px rgba(22,11,61,.06);
+  --shadow-2: 0 6px 24px rgba(22,11,61,.14);
+}
